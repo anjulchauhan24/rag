@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+pandas
+llama-index-core
+llama-index-embeddings-huggingface
+llama-index-llms-groq
+llama-index-vector-stores-qdrant
+qdrant-client
+sentence-transformers
