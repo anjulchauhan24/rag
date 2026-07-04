@@ -46,8 +46,12 @@ docker run -p 6333:6333 qdrant/qdrant
 ## Run
 
 ```bash
-uvicorn main:app --reload
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+Binding to `0.0.0.0` (rather than uvicorn's default `127.0.0.1`) keeps the
+API reachable when the port is forwarded/proxied, e.g. in cloud dev
+environments — not just from the same machine.
 
 Docs at http://127.0.0.1:8000/docs
 

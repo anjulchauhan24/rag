@@ -1,8 +1,12 @@
 import axios from "axios";
 
-// Points at the FastAPI backend from the it-rag project (main.py).
-// Override with VITE_API_URL in a .env file if it's running elsewhere.
-const BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+// Requests go through Vite's dev-server proxy (see vite.config.js) rather
+// than straight to the FastAPI backend. That keeps the browser talking to
+// whatever host/port it already loaded the page from — important when this
+// dev server is reached through a forwarded/proxied URL, where a hardcoded
+// http://127.0.0.1:8000 would point at the browser's own machine instead of
+// the backend. Set VITE_API_URL only if you need to bypass the proxy.
+const BASE_URL = import.meta.env.VITE_API_URL || "";
 
 const client = axios.create({
   baseURL: BASE_URL,
