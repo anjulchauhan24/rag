@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+/* Perforated edge for the ticket stubs — the signature element */
+.stub-edge {
+  background-image: radial-gradient(
+    circle at 6px 6px,
+    #0f1420 3px,
+    transparent 3.5px
+  );
+  background-size: 16px 12px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+/* Blinking terminal cursor next to the prompt */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-start infinite;
+}
+
+/* Thin custom scrollbar for the ticket rail */
+.stub-rail::-webkit-scrollbar {
+  width: 6px;
+}
+.stub-rail::-webkit-scrollbar-thumb {
+  background: #2A3247;
+  border-radius: 4px;
+}

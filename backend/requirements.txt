@@ -1,0 +1,21 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+pandas
+
+llama-index-core
+llama-index-embeddings-huggingface
+llama-index-llms-groq
+llama-index-llms-huggingface
+llama-index-vector-stores-qdrant
+
+sentence-transformers>=2.7.0
+transformers>=4.51.0
+torch
+
+# Pinned to avoid pip backtracking through huggingface-hub versions
+# (newer releases dropped the 'inference' extra another package wants)
+huggingface-hub==0.26.2
+
+qdrant-client
+groq
